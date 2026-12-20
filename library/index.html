@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MattFabrik Library: Learn to attack like the legends of chess</title>
+<meta name="description" content="Lessons on Tal, Fischer, Magnus and the great attackers. Real games, the ideas behind every move, exercises. Get the first lesson free.">
+<meta property="og:title" content="Free lesson: How Tal Attacked">
+<meta property="og:description" content="Three real Tal games, the ideas behind every sacrifice and four exercises. Free from the MattFabrik Library.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header><a href="https://mattfabrik.com"><img src="logo.svg" alt="MattFabrik"></a><span class="lbl">Library</span></header>
+
+<div class="hero">
+  <div>
+    <span class="lbl">The MattFabrik Library</span>
+    <h1>Learn to attack like the legends of chess.</h1>
+    <p class="lead">Lessons on Tal, Fischer, Magnus and the great attackers. Each one explains the ideas behind the moves, with real games, clear diagrams and exercises. Buy the lessons you want and build a chess library that stays yours.</p>
+  </div>
+  <div class="gift" id="free">
+    <span class="lbl">Free lesson</span>
+    <h3>How Tal Attacked: The 3 Principles</h3>
+    <img src="board.svg" alt="Chess diagram from Tal vs Hecht, 1962" width="420" height="420">
+    <p style="font-size:1rem">Three real games by the Magician from Riga, the ideas behind every sacrifice and four exercises. A 15 minute read.</p>
+    <form id="f" novalidate>
+      <input type="email" name="email" placeholder="Your email address" autocomplete="email" required aria-label="Email address">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Send me the free lesson</button>
+      <p class="fine">You will get the lesson and occasional emails about the MattFabrik Library, including the opening. No spam. Unsubscribe anytime with one reply. See the privacy notice below.</p>
+      <p class="msg" id="m" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<section>
+  <h2>What you will find inside the Library.</h2>
+  <div class="cols">
+    <div><span class="lbl">Legends</span><ul><li>How Tal attacked</li><li>Fischer's clarity</li><li>How Magnus grinds</li><li>Anand's speed</li><li>Gukesh's calculation</li></ul></div>
+    <div><span class="lbl">Attack &amp; sacrifice</span><ul><li>The queen sacrifice</li><li>Breaking the pawn shield</li><li>Double check</li><li>The king hunt</li><li>Back-rank mates</li></ul></div>
+    <div><span class="lbl">Foundations</span><ul><li>The first 10 moves</li><li>Opening traps to know</li><li>King and pawn endgames</li><li>Rook endgames</li><li>How to calculate</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>How every lesson is built for you.</h2>
+  <div class="three">
+    <div><div class="num">01</div><p>One clear idea per chapter, explained in plain language. No engine lines, no walls of notation.</p></div>
+    <div><div class="num">02</div><p>Real games by the great players, with diagrams that show where every piece is looking.</p></div>
+    <div><div class="num">03</div><p>Exercises at the end of every lesson, so the idea becomes yours. Every move is checked.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="inv">
+    <span class="lbl">Founding members</span>
+    <h2 style="margin-top:.8rem">The first 500 on the list pay a founder price.</h2>
+    <p>When the Library opens, the first 500 people on this list can get the complete Library, including every future lesson, for a one-time €29 instead of €49.</p>
+    <a class="btn" href="#free">Get the free lesson and join</a>
+  </div>
+</section>
+
+<footer>
+  <span class="lbl">MattFabrik</span> · Online chess school by Jakob Terhechte · <a href="https://mattfabrik.com">mattfabrik.com</a> (legal notice and full privacy policy) · <a href="https://www.instagram.com/mattfabrik/">Instagram</a>
+  <details>
+    <summary>Privacy notice for this list</summary>
+    <p>When you sign up, we store your email address, the time of sign-up and confirmation and the country your request came from, so we can send you the free lesson and emails about the MattFabrik Library. The legal basis is your consent (Art. 6 (1) (a) GDPR). We use a double opt-in: nothing is sent except the confirmation email until you click the link in it. Data is stored with Supabase and processed on Vercel; emails are sent through our mail provider IONOS. You can withdraw your consent at any time by replying "unsubscribe" to any email or by writing to jakob@mattfabrik.de; we will then delete your address. Controller: Jakob Terhechte, MattFabrik, see the legal notice on mattfabrik.com.</p>
+  </details>
+</footer>
+</div>
+<script>
+const f=document.getElementById('f'),m=document.getElementById('m'),b=f.querySelector('button');
+const src=new URLSearchParams(location.search).get('src')||(document.referrer.includes('instagram')?'instagram':'direct');
+f.addEventListener('submit',async e=>{e.preventDefault();
+  const email=f.email.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){m.textContent='Please enter a valid email address.';return;}
+  b.disabled=true;b.textContent='Sending…';m.textContent='';
+  try{const r=await fetch('https://mattfabrik.vercel.app/api/library/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,website:f.website.value,src})});
+    const j=await r.json(); if(j.ok){f.innerHTML='<p class="msg"><b>Almost there.</b> We just sent you an email. Click the link inside and the lesson is yours. Check your spam folder if it does not arrive within a few minutes.</p>';return;}
+    m.textContent=j.error||'Something went wrong. Please try again.';}
+  catch(_){m.textContent='Something went wrong. Please try again.';}
+  b.disabled=false;b.textContent='Send me the free lesson';});
+</script>
+</body>
+</html>
