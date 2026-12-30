@@ -598,6 +598,11 @@
     display:block; margin-bottom:0.8rem; font-variation-settings: normal;
   }
 
+  .form { scroll-margin-top:5.5rem; }
+  .form-title { font-variation-settings:'opsz' 7,'wdth' 88,'wght' 900; font-weight:900; font-size:1.45rem; line-height:1.08; margin-bottom:1.3rem; }
+  .form-note { font-size:0.92rem; line-height:1.3; margin-top:0.9rem; }
+  .handy-leiste { display:none; }
+
   /* ══ REVEAL ══ */
   .reveal { visibility:hidden; }
   .reveal.visible { visibility:visible; animation: rise .5s ease both; }
@@ -632,11 +637,11 @@
     .nav-links.open { display:flex; }
     .nav-cta-desktop { display:none; }
 
-    #hero { padding-top:7rem; }
+    #hero { padding-top:6.2rem; }
     .hero-grid { grid-template-columns:1fr; gap:2.5rem; }
-    .hero-figure { order:-1; max-width:420px; margin:0 auto; }
+    .hero-figure { max-width:420px; margin:0 auto; }
     .hero-text { max-width:none; }
-    .hero-stats { gap:1.8rem; justify-content:space-between; }
+    .hero-stats { display:grid; grid-template-columns:auto auto auto; gap:1rem; justify-content:space-between; }
 
     .split-2, .contact-grid, .faq-grid, .extras, .prozess-grid { grid-template-columns:1fr; }
     .pricing-grid, .t-grid { grid-template-columns:1fr; }
@@ -644,20 +649,35 @@
     .tab-btn { flex:1; padding:0.8rem 0.4rem; font-size:0.66rem; letter-spacing:0.1em; }
 
     .form { padding:1.6rem; }
+    .form-group input, .form-group select, .form-group textarea { font-size:16px; }
     .modal-content { padding:2rem 1.4rem; }
     /* Platz fuer die schwebenden Buttons unten rechts */
-    footer { padding:3rem var(--pad-x) 8.5rem; }
+    footer { padding:3rem var(--pad-x) 6.5rem; }
     .footer-inner { flex-direction:column; align-items:flex-start; gap:1.8rem; }
     .footer-logo svg { height:66px; }
-    .to-top { right:1.6rem; bottom:5.4rem; }
+    .wa-btn, .to-top, .to-top.show { display:none; }
+    .handy-leiste {
+      position:fixed; left:0; right:0; bottom:0; z-index:90; display:flex; gap:0.7rem;
+      padding:0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background:var(--paper); border-top:1px solid var(--ink); visibility:hidden;
+    }
+    .handy-leiste.show { visibility:visible; }
+    .handy-leiste .btn { padding:0.9rem 0.6rem; font-size:0.68rem; letter-spacing:0.08em; text-align:center; white-space:nowrap; }
+    .handy-leiste .btn-solid { flex:1; }
+    .handy-leiste .btn:last-child { padding:0 0.8rem; display:flex; align-items:center; }
+    .handy-leiste svg { width:22px; height:22px; fill:currentColor; display:block; }
   }
 
   @media (max-width: 480px) {
-    .hero-stats { flex-wrap:wrap; gap:1.2rem 2rem; }
+    .stat-label { font-size:0.82rem; }
+    .hero-btns .btn { width:100%; text-align:center; }
     .row-card { flex-direction:column; align-items:flex-start; gap:0.9rem; }
     .form-row { grid-template-columns:1fr; gap:0; }
-    .cookie-btns { width:100%; }
-    .cookie-btns .btn { width:100%; text-align:center; }
+    .cookie { padding:0.9rem var(--pad-x); }
+    .cookie-inner { gap:0.8rem; }
+    .cookie-text { font-size:0.86rem; }
+    .cookie-btns, .cookie-btns .btn { width:100%; text-align:center; }
+    .cookie-btns .btn { padding:0.7rem; }
   }
 </style>
 </head>
@@ -675,7 +695,7 @@
       <li><a href="#trainer">Coaches</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#contact" class="btn btn-sm nav-cta-desktop">Get in touch</a>
+    <a href="#contactForm" class="btn btn-sm nav-cta-desktop">Get in touch</a>
     <button class="nav-toggle sub" onclick="toggleMenu()" aria-label="Open menu">Menu</button>
   </div>
 </nav>
@@ -689,7 +709,7 @@
       <p class="hero-brand display">MattFabrik</p>
       <p class="hero-text">From your first move to tournament level. We find the right training for every player. Professional and online, wherever you are.</p>
       <div class="hero-btns">
-        <a href="#contact" class="btn btn-solid">Book a free trial lesson</a>
+        <a href="#contactForm" class="btn btn-solid">Ask for a free trial lesson</a>
         <a href="#pricing" class="btn">See prices</a>
       </div>
       <div class="hero-stats">
@@ -769,7 +789,7 @@
           <li>Achieve real tournament success</li>
           <li>Fun in small groups</li>
         </ul>
-        <a href="#contact" class="btn btn-solid">Enquire for my child</a>
+        <a href="#contactForm" class="btn btn-solid" onclick="vorwahl('kind')">Enquire for my child</a>
       </div>
       <div class="aud reveal">
         <span class="aud-num">02</span>
@@ -782,7 +802,7 @@
           <li>Flexible times, evenings too</li>
           <li>Network and community</li>
         </ul>
-        <a href="#contact" class="btn btn-solid">Enquire for myself</a>
+        <a href="#contactForm" class="btn btn-solid" onclick="vorwahl('erwachsen')">Enquire for myself</a>
       </div>
     </div>
   </div>
@@ -918,7 +938,7 @@
           <span class="new">Free</span>
         </div>
         <p>Private lesson, one hour, no commitment.</p>
-        <a href="#contact" class="btn" style="margin-top:0.9rem;">Book now</a>
+        <a href="#contactForm" class="btn" style="margin-top:0.9rem;">Ask for a free trial lesson</a>
       </div>
       <div class="stack">
         <div class="row-card">
@@ -1008,20 +1028,15 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="form" id="contactForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="sub" for="fname">First name</label>
-              <input type="text" placeholder="Emma / Max" id="fname" autocomplete="given-name">
-            </div>
-            <div class="form-group">
-              <label class="sub" for="lname">Last name</label>
-              <input type="text" placeholder="Smith" id="lname" autocomplete="family-name">
-            </div>
+        <form class="form" id="contactForm" onsubmit="submitForm(); return false;" novalidate>
+          <h3 class="form-title">Ask for your free trial lesson here.</h3>
+          <div class="form-group">
+            <label class="sub" for="fname">Your name</label>
+            <input type="text" id="fname" autocomplete="name" required>
           </div>
           <div class="form-group">
             <label class="sub" for="email">Email</label>
-            <input type="email" placeholder="you@email.com" id="email" autocomplete="email">
+            <input type="email" id="email" autocomplete="email" required>
           </div>
           <div class="form-group">
             <label class="sub" for="forwhom">I am looking for training for</label>
@@ -1047,10 +1062,11 @@
             <label class="sub" for="message">Message (optional)</label>
             <textarea rows="3" placeholder="What would you like to achieve? Do you have a preferred time?" id="message"></textarea>
           </div>
-          <button class="form-submit" onclick="submitForm()">Send enquiry</button>
+          <button type="submit" class="form-submit">Send enquiry</button>
+          <p class="form-note">The first lesson is free and commits you to nothing.</p>
           <div class="form-message" id="formSuccess">Thank you! We will get back to you within 24 hours.</div>
-          <div class="form-message" id="formError"></div>
-        </div>
+          <div class="form-message" id="formError" role="alert"></div>
+        </form>
       </div>
     </div>
   </div>
@@ -1112,6 +1128,9 @@
       <a href="#impressum" onclick="openModal('impressum')">Legal notice</a>
       <a href="#datenschutz" onclick="openModal('datenschutz')">Privacy</a>
       <a href="mailto:jakob@mattfabrik.de">Contact</a>
+      <a href="/online-chess-lessons-for-kids/">Chess for kids</a>
+      <a href="/online-chess-lessons-for-adults/">Chess for adults</a>
+      <a href="/chess-training-for-clubs/">For chess clubs</a>
     </div>
     <div class="footer-copy">© 2026 MattFabrik Chess School Hamburg</div>
   </div>
@@ -1125,11 +1144,17 @@
 
 <button class="to-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">↑</button>
 
+<!-- Leiste unten, nur Handy -->
+<div class="handy-leiste" id="handyLeiste">
+  <a href="#contactForm" class="btn btn-solid">Ask for a free trial lesson</a>
+  <a href="https://wa.me/4917632217963?text=Hallo%20MattFabrik,%20ich%20interessiere%20mich%20f%C3%BCr%20Schachtraining." class="btn" target="_blank" rel="noopener" aria-label="WhatsApp contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.99 2.896 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.887 9.885m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>
+</div>
+
 <!-- Cookie-Hinweis -->
 <div class="cookie inverted" id="cookieBanner">
   <div class="cookie-inner">
     <p class="cookie-text">
-      This website only uses technically necessary resources. The font is loaded from our own server and the contact form runs via Formspree. No tracking cookies are set; our own visitor statistic counts page views without cookies and without storing your IP address. Details can be found in our <a onclick="closeCookieBanner();openModal('datenschutz')">Privacy policy</a>.
+      We set no tracking cookies. Our own statistics count visits without storing your IP address. Read more under <a href="#datenschutz" onclick="closeCookieBanner();openModal('datenschutz')">Privacy</a>.
     </p>
     <div class="cookie-btns">
       <button class="btn" onclick="acceptCookies()">Got it</button>
@@ -1326,7 +1351,6 @@
   // ── Kontaktformular (Formspree) ────────────────────────────
   async function submitForm() {
     const fname = document.getElementById('fname').value.trim();
-    const lname = document.getElementById('lname').value.trim();
     const email = document.getElementById('email').value.trim();
     const forwhom = document.getElementById('forwhom').value;
     const level = document.getElementById('level').value;
@@ -1343,7 +1367,7 @@
     }
     errorBox.style.display = 'none';
 
-    if (!fname || !email) { fail('Please enter your first name and email.'); return; }
+    if (!fname || !email) { fail('Please enter your name and email.'); document.getElementById(fname ? 'email' : 'fname').focus(); return; }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) { fail('Please enter a valid email address.'); return; }
 
@@ -1355,7 +1379,7 @@
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: fname + ' ' + lname,
+          name: fname,
           email: email,
           'Training für': forwhom || 'not specified',
           'Aktuelles Niveau': level || 'not specified',
@@ -1367,7 +1391,7 @@
       if (response.ok) {
         successBox.style.display = 'block';
         submitBtn.style.display = 'none';
-        ['fname','lname','email','forwhom','level','message'].forEach(id => {
+        ['fname','email','forwhom','level','message'].forEach(id => {
           document.getElementById(id).value = '';
         });
       } else {
@@ -1377,6 +1401,29 @@
       fail('Connection problem. Please try again or write directly to jakob@mattfabrik.de');
     }
   }
+
+  // ── Vorauswahl im Formular, auch über /?fuer=kind, erwachsen oder verein ──
+  function vorwahl(fuer) {
+    const nr = { erwachsen: 1, kind: 2 }[fuer];
+    if (nr) document.getElementById('forwhom').selectedIndex = nr;
+    if (fuer === 'verein') document.getElementById('message').value = 'Our club: ';
+  }
+  vorwahl(new URLSearchParams(location.search).get('fuer'));
+
+  // ── Handy-Leiste: erst nach dem ersten Knopf, nicht über dem Formular ──
+  (function () {
+    const leiste = document.getElementById('handyLeiste');
+    const ziele = [document.querySelector('.hero-btns'), document.getElementById('contactForm')];
+    function pruefen() {
+      leiste.classList.toggle('show', !ziele.some(z => {
+        const k = z.getBoundingClientRect();
+        return k.bottom > 0 && k.top < window.innerHeight;
+      }));
+    }
+    window.addEventListener('scroll', pruefen, { passive: true });
+    window.addEventListener('resize', pruefen);
+    pruefen();
+  })();
 
   // ── Mobile-Menü ────────────────────────────────────────────
   function toggleMenu() {
